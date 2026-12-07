@@ -5,7 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3b455691-20cd-41f5-abb8-d71ae19d074c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/inventory/model/Product.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/inventory/enums/MovementType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/inventory/model/StockMovement.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -16,6 +17,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Enum" />
         <option value="Class" />
       </list>
     </option>
@@ -78,7 +80,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796510726773</updated>
       <workItem from="1796510728022" duration="2726000" />
-      <workItem from="1796557774307" duration="7704000" />
+      <workItem from="1796557774307" duration="13292000" />
     </task>
     <servers />
   </component>
