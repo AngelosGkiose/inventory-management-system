@@ -3,6 +3,7 @@ package com.inventory.repository.impl;
 import com.inventory.model.Category;
 import com.inventory.repository.CategoryRepository;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,15 +15,23 @@ public class InMemoryCategoryRepository implements CategoryRepository {
 
     private long nextId = 1L;
 
+    private void validateId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Category ID must be positive");
+        }
+    }
 
     @Override
     public Optional<Category> findByName(String name) {
-        return Optional.empty();
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Category name is null or empty");
+        }
+        return categories.values().stream().filter(c -> c.getName().equalsIgnoreCase(name)).findFirst();
     }
 
     @Override
     public boolean existsByName(String name) {
-        return false;
+        return findByName(name).isPresent();
     }
 
     @Override
@@ -45,29 +54,29 @@ public class InMemoryCategoryRepository implements CategoryRepository {
 
     @Override
     public Optional<Category> findById(Long id) {
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Category ID must be positive");
-        }
+        validateId(id);
         return Optional.ofNullable(categories.get(id));
     }
 
     @Override
     public List<Category> findAll() {
-        return List.of();
+        return new ArrayList<>(categories.values());
     }
 
     @Override
-    public boolean existsById(Long aLong) {
-        return false;
+    public boolean existsById(Long id) {
+        validateId(id);
+        return categories.containsKey(id);
     }
 
     @Override
-    public void deleteById(Long aLong) {
-
+    public void deleteById(Long id) {
+        validateId(id);
+        categories.remove(id);
     }
 
     @Override
     public long count() {
-        return 0;
+        return categories.size();
     }
 }
